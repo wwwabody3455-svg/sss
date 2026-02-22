@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أعمدة البيت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root{
+  --red:#C0392B; --red2:#E74C3C; --red3:rgba(192,57,43,0.12);
+  --blk:#0A0A0A; --blk2:#111111; --blk3:#1C1C1C; --blk4:#252525;
+  --wht:#FFFFFF; --wht2:#F7F7F7; --wht3:#EFEFEF;
+  --txt:#111111; --txt2:#444444; --txt3:#888888;
+  --bg:#F7F7F7; --card:#FFFFFF; --border:#E5E5E5;
+  --sbw:260px;
+  --r:10px; --r2:16px;
+  --sh:0 1px 8px rgba(0,0,0,.07); --sh2:0 6px 24px rgba(0,0,0,.12);
+  --shR:0 4px 18px rgba(192,57,43,.28);
+  --tr:.22s cubic-bezier(.4,0,.2,1);
+  --fh:'Playfair Display',serif; --fb:'Tajawal',sans-serif;
+}
+[data-theme=dark]{
+  --txt:#F0F0F0; --txt2:#BBBBBB; --txt3:#777777;
+  --bg:#111111; --card:#1C1C1C; --border:#2A2A2A;
+  --wht2:#1C1C1C; --wht3:#252525;
+  --sh:0 1px 8px rgba(0,0,0,.4); --sh2:0 6px 24px rgba(0,0,0,.55);
+}
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:var(--fh);line-height:1.25}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--fb);cursor:pointer;border:none;outline:none;background:none}
+input,textarea,select{font-family:var(--fb);outline:none}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:4px}
+
+/* ── PAGE SYSTEM: only .show is visible ── */
+.page{display:none!important}
+.page.show{display:flex!important}
+
+/* ══════════════════════════════
+   AUTH  (login / register)
+══════════════════════════════ */
+.auth-page{
+  min-height:100vh; flex-direction:column;
+  align-items:center; justify-content:center;
+  background:var(--blk); position:relative; overflow:hidden;
+}
+/* subtle grid bg */
+.auth-page::before{
+  content:''; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(192,57,43,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(192,57,43,.06) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+/* glow blobs */
+.auth-page::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(192,57,43,.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 80%, rgba(192,57,43,.10) 0%, transparent 70%);
+}
+.auth-card{
+  position:relative; z-index:1;
+  width:min(420px,94vw);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;
+  padding:2.6rem 2.2rem;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 0 0 1px rgba(192,57,43,.12), 0 32px 64px rgba(0,0,0,.5);
+  animation:floatUp .45s ease both;
+}
+.auth-logo{text-align:center; margin-bottom:2rem}
+.auth-emblem{
+  width:62px; height:62px; border-radius:14px; margin:0 auto .75rem;
+  background:linear-gradient(135deg,var(--red) 0%,#8B1A0A 100%);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 0 3px rgba(192,57,43,.2), var(--shR);
+  overflow:hidden;
+}
+.auth-emblem img{width:100%;height:100%;object-fit:contain;padding:10px}
+.auth-emblem span{font-family:var(--fh);font-size:1.9rem;color:#fff;font-weight:700}
+.auth-name{font-family:var(--fh);font-size:1.6rem;color:#fff;margin-bottom:2px}
+.auth-sub{font-size:.75rem;color:rgba(255,255,255,.32);letter-spacing:.08em}
+.auth-heading{font-size:.88rem;color:rgba(255,255,255,.45);text-align:center;margin-bottom:1.3rem}
+/* form in dark context */
+.fg{margin-bottom:.85rem}
+.fg label{display:block;font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:.3rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.di{
+  width:100%; padding:.68rem 1rem;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r); color:#fff; font-size:.91rem;
+  transition:border-color var(--tr),box-shadow var(--tr);
+}
+.di::placeholder{color:rgba(255,255,255,.22)}
+.di:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.auth-sep{display:flex;align-items:center;gap:.7rem;margin:.85rem 0;color:rgba(255,255,255,.18);font-size:.76rem}
+.auth-sep::before,.auth-sep::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+
+/* ══════════════════════════════
+   PENDING SCREEN
+══════════════════════════════ */
+.pending-page{
+  min-height:100vh; flex-direction:column;
+  align-items:center; justify-content:center;
+  background:var(--blk); position:relative; overflow:hidden;
+}
+.pending-page::before{
+  content:''; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(192,57,43,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(192,57,43,.06) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.pending-page::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 40%, rgba(192,57,43,.12) 0%, transparent 70%);
+}
+.pending-card{
+  position:relative; z-index:1;
+  width:min(400px,92vw); text-align:center;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px; padding:3rem 2.5rem;
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 0 1px rgba(192,57,43,.1), 0 28px 56px rgba(0,0,0,.5);
+  animation:floatUp .45s ease both;
+}
+.pend-ring{
+  width:72px; height:72px; border-radius:50%; margin:0 auto 1.4rem;
+  background:rgba(192,57,43,.12);
+  border:2px solid rgba(192,57,43,.3);
+  display:flex; align-items:center; justify-content:center;
+  animation:pulse 2.2s ease infinite;
+}
+.pending-card h2{font-family:var(--fh);color:#fff;font-size:1.65rem;margin-bottom:.6rem}
+.pending-card p{font-size:.86rem;color:rgba(255,255,255,.38);line-height:1.9}
+
+/* ══════════════════════════════
+   APP SHELL
+══════════════════════════════ */
+.app-shell{min-height:100vh; width:100%}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sbw); flex-shrink:0;
+  background:var(--blk2); position:fixed; top:0; right:0;
+  height:100vh; z-index:300;
+  display:flex; flex-direction:column;
+  border-left:1px solid rgba(255,255,255,.05);
+  transition:transform var(--tr);
+}
+.sidebar::after{content:'';position:absolute;top:0;right:0;width:2px;height:100%;background:linear-gradient(180deg,var(--red) 0%,transparent 100%)}
+.sb-brand{
+  padding:1.3rem 1.2rem 1rem;
+  border-bottom:1px solid rgba(255,255,255,.055);
+  display:flex; align-items:center; gap:.8rem;
+}
+.sb-mark{
+  width:36px; height:36px; border-radius:9px; flex-shrink:0; overflow:hidden;
+  background:linear-gradient(135deg,var(--red),#8B1A0A);
+  display:flex; align-items:center; justify-content:center;
+}
+.sb-mark img{width:100%;height:100%;object-fit:contain;padding:6px}
+.sb-mark span{font-family:var(--fh);color:#fff;font-size:1.15rem;font-weight:700}
+.sb-brand-name{font-family:var(--fh);font-size:.95rem;color:#fff;font-weight:700;line-height:1.3}
+.sb-brand-sub{font-size:.62rem;color:rgba(255,255,255,.27);margin-top:1px}
+.sb-nav{flex:1;padding:.7rem 0;overflow-y:auto}
+.sb-grp{font-size:.6rem;color:rgba(255,255,255,.2);text-transform:uppercase;letter-spacing:.13em;padding:.85rem 1.2rem .25rem;font-weight:700}
+.sb-item{
+  display:flex; align-items:center; gap:.65rem;
+  width:100%; text-align:right; padding:.58rem 1.2rem;
+  color:rgba(255,255,255,.42); font-size:.86rem; font-weight:500;
+  transition:all var(--tr); position:relative;
+}
+.sb-item:hover{color:rgba(255,255,255,.82);background:rgba(255,255,255,.04)}
+.sb-item.active{color:#fff; background:rgba(192,57,43,.18)}
+.sb-item.active::after{content:'';position:absolute;right:0;top:18%;bottom:18%;width:3px;background:var(--red);border-radius:3px 0 0 3px}
+.sb-item svg{width:16px;height:16px;flex-shrink:0}
+.sb-badge{background:var(--red);color:#fff;font-size:.63rem;padding:1px 6px;border-radius:6px;margin-right:auto;font-weight:700}
+.sb-foot{padding:.95rem 1.2rem;border-top:1px solid rgba(255,255,255,.055)}
+.sb-user-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.sb-av{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--red),#8B1A0A);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;font-family:var(--fh);flex-shrink:0}
+.sb-uname{font-size:.83rem;color:#fff;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-urole{font-size:.65rem;color:rgba(255,255,255,.28);margin-top:1px}
+.sb-out{display:flex;align-items:center;gap:.4rem;color:rgba(255,255,255,.28);font-size:.77rem;font-weight:500;padding:.25rem 0;transition:color var(--tr)}
+.sb-out:hover{color:#e74c3c}
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:299;backdrop-filter:blur(2px)}
+
+/* MAIN */
+.main{margin-right:var(--sbw);flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  background:var(--card); border-bottom:1px solid var(--border);
+  padding:.7rem 1.4rem; display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:100; box-shadow:var(--sh);
+}
+.tb-title{font-family:var(--fh);font-size:1.15rem;font-weight:700;color:var(--txt)}
+.tb-right{display:flex;align-items:center;gap:.55rem}
+.ico-btn{
+  width:33px;height:33px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--wht2); border:1px solid var(--border); color:var(--txt3);
+  cursor:pointer; transition:all var(--tr);
+}
+.ico-btn:hover{border-color:var(--red);color:var(--red);background:var(--red3)}
+.menu-btn{display:none;width:33px;height:33px;align-items:center;justify-content:center;border-radius:8px;color:var(--txt3)}
+.menu-btn:hover{background:var(--wht2)}
+.area{flex:1;padding:1.4rem}
+
+/* ── SECTIONS ── */
+.sec{display:none}
+.sec.on{display:block;animation:floatUp .3s ease both}
+
+/* ── HERO BANNER ── */
+.hero{
+  background:var(--blk); border-radius:var(--r2);
+  padding:1.8rem 2rem; margin-bottom:1.3rem;
+  position:relative; overflow:hidden;
+}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&q=60') center/cover;opacity:.07}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(192,57,43,.2) 0%,transparent 55%)}
+.hero-in{position:relative;z-index:1}
+.hero-rule{width:36px;height:3px;background:var(--red);border-radius:2px;margin-bottom:.7rem}
+.hero h2{font-family:var(--fh);color:#fff;font-size:1.55rem}
+.hero p{font-size:.84rem;color:rgba(255,255,255,.38);margin-top:.25rem}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:1rem;margin-bottom:1.3rem}
+.stat-box{
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--r2); padding:1.1rem 1.2rem;
+  box-shadow:var(--sh); transition:transform .2s;
+  position:relative; overflow:hidden;
+}
+.stat-box:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.stat-box::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.stat-box:nth-child(1)::before{background:linear-gradient(90deg,var(--red),var(--red2))}
+.stat-box:nth-child(2)::before{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.stat-box:nth-child(3)::before{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.stat-box:nth-child(4)::before{background:linear-gradient(90deg,#F39C12,#F1C40F)}
+.stat-ico{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:.55rem}
+.stat-num{font-family:var(--fh);font-size:2rem;font-weight:700;line-height:1;color:var(--txt)}
+.stat-lbl{font-size:.76rem;color:var(--txt3);font-weight:600;margin-top:.15rem}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:1.25rem;box-shadow:var(--sh)}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.6rem}
+.card-hd h3{font-family:var(--fh);font-size:1rem;color:var(--txt)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem 1.3rem;border-radius:var(--r);font-size:.87rem;font-weight:700;transition:all var(--tr);white-space:nowrap;letter-spacing:.01em;border:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:var(--shR)}
+.btn-red:hover{background:var(--red2);transform:translateY(-1px);box-shadow:0 6px 22px rgba(192,57,43,.4)}
+.btn-red:active{transform:none}
+.btn-ow{background:transparent;border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.65)}
+.btn-ow:hover{border-color:var(--red);color:#fff;background:rgba(192,57,43,.12)}
+.btn-ol{background:transparent;border:1.5px solid var(--border);color:var(--txt2)}
+.btn-ol:hover{border-color:var(--red);color:var(--red)}
+.btn-ghost{background:transparent;color:var(--txt3)}
+.btn-ghost:hover{background:var(--wht3);color:var(--txt)}
+.btn-danger{background:#C0392B;color:#fff}
+.btn-danger:hover{background:#E74C3C}
+.btn-ok{background:#27AE60;color:#fff}
+.btn-ok:hover{background:#2ECC71}
+.btn-sm{padding:.32rem .8rem;font-size:.77rem}
+.btn-ico{width:33px;height:33px;padding:0;border-radius:50%}
+.btn-full{width:100%}
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* ── FORMS (light context) ── */
+.fl{width:100%;padding:.62rem .9rem;background:var(--wht2);border:1.5px solid var(--border);border-radius:var(--r);color:var(--txt);font-size:.88rem;transition:border-color var(--tr),box-shadow var(--tr)}
+.fl:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.08)}
+.fl::placeholder{color:var(--txt3)}
+select.fl option{background:var(--card);color:var(--txt)}
+textarea.fl{resize:vertical;min-height:78px}
+.lbl{display:block;font-size:.78rem;color:var(--txt3);margin-bottom:.3rem;font-weight:700}
+.fg2{margin-bottom:.8rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.col2{grid-column:span 2}
+@media(max-width:500px){.form-grid{grid-template-columns:1fr}.col2{grid-column:span 1}}
+
+/* ── SEARCH ── */
+.srch-wrap{display:flex;align-items:center;gap:.65rem;background:var(--card);border:1.5px solid var(--border);border-radius:50px;padding:.52rem 1.1rem;box-shadow:var(--sh);transition:border-color var(--tr),box-shadow var(--tr);margin-bottom:1rem}
+.srch-wrap:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.07)}
+.srch-wrap svg{color:var(--txt3);flex-shrink:0}
+.srch-wrap input{border:none;background:none;flex:1;color:var(--txt);font-size:.88rem;min-width:0}
+.srch-wrap input::placeholder{color:var(--txt3)}
+.srch-hint{font-size:.69rem;color:var(--txt3);background:var(--wht2);border:1px solid var(--border);padding:1px 7px;border-radius:4px;white-space:nowrap}
+
+/* ── FILTER CHIPS ── */
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem;align-items:center}
+.chip{padding:.28rem .8rem;border-radius:50px;font-size:.77rem;font-weight:600;border:1.5px solid var(--border);background:var(--card);color:var(--txt3);cursor:pointer;transition:all var(--tr)}
+.chip.on,.chip:hover{border-color:var(--red);color:var(--red);background:var(--red3)}
+select.chip{-webkit-appearance:none;padding-left:.5rem}
+
+/* ── SEC HEADER ── */
+.sechd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:.65rem}
+.sechd h2{font-size:1.25rem}
+.count-badge{font-size:.72rem;background:var(--wht2);border:1px solid var(--border);color:var(--txt3);padding:2px 9px;border-radius:5px;font-weight:600}
+
+/* ── CLIENT CARDS ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(282px,1fr));gap:1rem}
+.list-view{display:flex;flex-direction:column;gap:.65rem}
+.cc{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--r2);
+  padding:1.15rem; cursor:pointer; box-shadow:var(--sh);
+  transition:all .22s; position:relative; overflow:hidden;
+}
+.cc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--red2));transform:scaleX(0);transform-origin:right;transition:transform .22s}
+.cc:hover{border-color:rgba(192,57,43,.25);box-shadow:var(--sh2);transform:translateY(-2px)}
+.cc:hover::before{transform:scaleX(1)}
+.cc-hd{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.cc-av{width:42px;height:42px;border-radius:10px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,var(--red),#8B1A0A);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem;font-weight:700;font-family:var(--fh)}
+.cc-av img{width:100%;height:100%;object-fit:cover}
+.cc-name{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--txt)}
+.cc-date{font-size:.7rem;color:var(--txt3);margin-top:1px}
+.cc-row{display:flex;align-items:center;gap:.38rem;font-size:.8rem;color:var(--txt3);margin-bottom:.28rem}
+.cc-row svg{width:12px;height:12px;color:var(--red);flex-shrink:0}
+.cc-row a{color:var(--red)}
+.cc-row a:hover{text-decoration:underline}
+.cc-tags{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.55rem}
+.tag{background:var(--red3);color:var(--red);font-size:.69rem;padding:2px 7px;border-radius:4px;font-weight:600;border:1px solid rgba(192,57,43,.18)}
+.sbadge{display:inline-flex;align-items:center;gap:4px;font-size:.69rem;font-weight:700;padding:2px 8px;border-radius:5px;border:1px solid}
+.sbadge.act{background:rgba(39,174,96,.08);color:#27AE60;border-color:rgba(39,174,96,.22)}
+.sbadge.inact{background:rgba(192,57,43,.08);color:var(--red);border-color:rgba(192,57,43,.2)}
+.sbadge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.cc-ft{display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--border)}
+
+/* ── DETAIL ── */
+.det-hero{background:var(--blk);border-radius:var(--r2);padding:1.8rem 2rem;margin-bottom:1.2rem;position:relative;overflow:hidden}
+.det-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=60') center/cover;opacity:.07}
+.det-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(192,57,43,.18),transparent)}
+.det-in{position:relative;z-index:1;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.det-av{width:58px;height:58px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--red),#8B1A0A);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--fh);font-size:1.6rem;font-weight:700;flex-shrink:0}
+.det-av img{width:100%;height:100%;object-fit:cover}
+.det-name{font-family:var(--fh);color:#fff;font-size:1.55rem}
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ib{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:1.15rem;box-shadow:var(--sh)}
+.ib-title{font-family:var(--fh);font-size:.92rem;color:var(--txt);margin-bottom:.8rem;padding-bottom:.55rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.4rem}
+.ib-title svg{width:14px;height:14px;color:var(--red)}
+.ir{display:flex;justify-content:space-between;padding:.42rem 0;border-bottom:1px solid var(--border);font-size:.83rem;gap:.5rem}
+.ir:last-child{border-bottom:none}
+.ik{color:var(--txt3);font-weight:600;white-space:nowrap}
+.iv{color:var(--txt);direction:ltr;text-align:left;word-break:break-all}
+.iv.rtl{direction:rtl;text-align:right}
+.map-box{border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.map-box iframe{width:100%;height:260px;border:none;display:block}
+
+/* ── TABLES ── */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:right;padding:.55rem .85rem;font-size:.73rem;color:var(--txt3);font-weight:700;border-bottom:2px solid var(--border);background:var(--wht2);text-transform:uppercase;letter-spacing:.04em}
+.tbl td{padding:.65rem .85rem;border-bottom:1px solid var(--border);font-size:.83rem;vertical-align:middle}
+.tbl tr:hover td{background:var(--red3)}
+.rb{display:inline-flex;align-items:center;padding:2px 8px;border-radius:5px;font-size:.68rem;font-weight:700;border:1px solid}
+.rb-admin{background:rgba(192,57,43,.09);color:var(--red);border-color:rgba(192,57,43,.2)}
+.rb-asst{background:rgba(41,128,185,.09);color:#2980B9;border-color:rgba(41,128,185,.2)}
+.rb-view{background:var(--wht2);color:var(--txt3);border-color:var(--border)}
+.pend-row{display:flex;align-items:center;justify-content:space-between;padding:.62rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.45rem}
+.pend-row:last-child{border-bottom:none}
+
+/* ── SETTINGS ── */
+.stabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:1.3rem;overflow-x:auto;gap:0}
+.stab{padding:.6rem 1.15rem;font-size:.83rem;font-weight:700;color:var(--txt3);border:none;background:none;border-bottom:2.5px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all var(--tr);cursor:pointer}
+.stab.on{color:var(--red);border-bottom-color:var(--red)}
+.stab:hover:not(.on){color:var(--txt)}
+.stabs-cont .ssec{display:none}
+.stabs-cont .ssec.on{display:block;animation:floatUp .22s ease both}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:1.2rem;margin-bottom:.85rem;box-shadow:var(--sh)}
+.sc-title{font-family:var(--fh);font-size:.95rem;margin-bottom:1rem;padding-bottom:.55rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.45rem}
+.sc-title .sc-ico{width:22px;height:22px;border-radius:5px;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sc-ico svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.5}
+.cr{display:flex;align-items:center;justify-content:space-between;padding:.52rem 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.cr:last-child{border-bottom:none}
+input[type=color]{width:36px;height:28px;border:1.5px solid var(--border);border-radius:6px;cursor:pointer;background:none;padding:2px}
+.sw{position:relative;display:inline-block;width:40px;height:22px}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw-sl{position:absolute;inset:0;background:var(--border);border-radius:22px;cursor:pointer;transition:var(--tr)}
+.sw-sl::before{content:'';position:absolute;width:16px;height:16px;right:3px;bottom:3px;background:#fff;border-radius:50%;transition:var(--tr)}
+input:checked+.sw-sl{background:var(--red)}
+input:checked+.sw-sl::before{transform:translateX(-18px)}
+.fb-dot{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;padding:3px 10px;border-radius:5px;font-weight:700;border:1px solid}
+.fb-ok{background:rgba(39,174,96,.09);color:#27AE60;border-color:rgba(39,174,96,.2)}
+.fb-no{background:rgba(192,57,43,.09);color:var(--red);border-color:rgba(192,57,43,.2)}
+.info-note{padding:.75rem .95rem;background:rgba(192,57,43,.05);border:1px solid rgba(192,57,43,.14);border-radius:var(--r);font-size:.76rem;color:var(--txt3);line-height:1.85;margin-top:.75rem}
+.info-note a{color:var(--red)}
+
+/* ── MODAL ── */
+.mbg{display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:1rem}
+.mbg.on{display:flex}
+.mbox{background:var(--card);border-radius:var(--r2);width:min(360px,94vw);box-shadow:0 28px 72px rgba(0,0,0,.4),0 0 0 1px rgba(192,57,43,.1);animation:floatUp .25s ease both}
+.mhd{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.3rem;border-bottom:1px solid var(--border)}
+.mhd h3{font-family:var(--fh);font-size:1.05rem}
+.mbody{padding:1.3rem;font-size:.87rem;color:var(--txt2);line-height:1.8}
+.mft{padding:.85rem 1.3rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.55rem}
+
+/* ── TOAST ── */
+.toasts{position:fixed;bottom:1.4rem;left:1.4rem;z-index:9000;display:flex;flex-direction:column;gap:.45rem;pointer-events:none}
+.toast{
+  display:flex;align-items:center;gap:.55rem;
+  background:var(--blk2); border:1px solid rgba(255,255,255,.09);
+  border-radius:9px; padding:.6rem .95rem; min-width:220px; max-width:290px;
+  box-shadow:0 6px 24px rgba(0,0,0,.45);
+  font-size:.82rem; color:#fff;
+  animation:slideIn .25s ease both; pointer-events:auto;
+}
+.toast.s{border-right:3px solid #27AE60}
+.toast.e{border-right:3px solid var(--red)}
+.toast.i{border-right:3px solid #2980B9}
+.toast.w{border-right:3px solid #F39C12}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:2.8rem 1rem;color:var(--txt3)}
+.empty svg{width:48px;height:48px;margin:0 auto .85rem;opacity:.28}
+.empty h4{font-family:var(--fh);font-size:1.1rem;margin-bottom:.35rem;color:var(--txt)}
+
+/* ── LOADER ── */
+.ld{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .65s linear infinite}
+.ld2{border:2px solid rgba(0,0,0,.15);border-top-color:var(--red)}
+.hl{background:rgba(192,57,43,.18);color:var(--red);border-radius:2px;padding:0 2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{transform:translateX(100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sb-overlay.open{display:block}
+  .main{margin-right:0}
+  .menu-btn{display:flex}
+  .grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .det-grid{grid-template-columns:1fr}
+  .area{padding:1rem}
+}
+@media(max-width:460px){.topbar{padding:.62rem .85rem}}
+
+/* ── ANIMATIONS ── */
+@keyframes floatUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.07);opacity:.85}}
+</style>
+</head>
+<body>
+
+<!-- TOASTS -->
+<div class="toasts" id="TC"></div>
+<!-- SIDEBAR OVERLAY -->
+<div class="sb-overlay" id="SBO" onclick="closeSB()"></div>
+
+<!-- =========================================
+     PAGE: LOGIN
+========================================= -->
+<div class="page auth-page show" id="P_LOGIN">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-emblem" id="AE_L"><span>أ</span></div>
+      <div class="auth-name" id="AN_L">أعمدة البيت</div>
+      <div class="auth-sub" id="AS_L">جميع أخشابك تحت سقف واحد</div>
+    </div>
+    <div class="auth-heading">تسجيل الدخول</div>
+    <div class="fg">
+      <label>البريد الإلكتروني</label>
+      <input class="di" type="email" id="LE" placeholder="example@email.com" dir="ltr"
+             onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="fg">
+      <label>كلمة المرور</label>
+      <input class="di" type="password" id="LP" placeholder="••••••••" dir="ltr"
+             onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div id="LE_ERR" style="display:none;background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);border-radius:var(--r);padding:.6rem .9rem;font-size:.82rem;color:#ff8a80;margin-bottom:.6rem"></div>
+    <button class="btn btn-red btn-full" id="LBtn" onclick="doLogin()">دخول</button>
+    <div class="auth-sep">أو</div>
+    <button class="btn btn-ow btn-full" onclick="gotoReg()">إنشاء حساب جديد</button>
+  </div>
+</div>
+
+<!-- =========================================
+     PAGE: REGISTER
+========================================= -->
+<div class="page auth-page" id="P_REG">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-emblem"><span>أ</span></div>
+      <div class="auth-name">أعمدة البيت</div>
+      <div class="auth-sub">جميع أخشابك تحت سقف واحد</div>
+    </div>
+    <div class="auth-heading">إنشاء حساب جديد</div>
+    <div class="fg">
+      <label>الاسم الكامل</label>
+      <input class="di" type="text" id="RN" placeholder="اسمك الكامل">
+    </div>
+    <div class="fg">
+      <label>البريد الإلكتروني</label>
+      <input class="di" type="email" id="RE" placeholder="example@email.com" dir="ltr">
+    </div>
+    <div class="fg">
+      <label>رقم الهاتف</label>
+      <input class="di" type="tel" id="RP" placeholder="+962..." dir="ltr">
+    </div>
+    <div class="fg">
+      <label>كلمة المرور (6 أحرف على الأقل)</label>
+      <input class="di" type="password" id="RPW" placeholder="••••••••" dir="ltr">
+    </div>
+    <div id="RE_ERR" style="display:none;background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);border-radius:var(--r);padding:.6rem .9rem;font-size:.82rem;color:#ff8a80;margin-bottom:.6rem"></div>
+    <button class="btn btn-red btn-full" id="RBtn" onclick="doReg()">إنشاء الحساب</button>
+    <div class="auth-sep">أو</div>
+    <button class="btn btn-ow btn-full" onclick="gotoLogin()">لديّ حساب مسبقاً</button>
+  </div>
+</div>
+
+<!-- =========================================
+     PAGE: PENDING APPROVAL
+========================================= -->
+<div class="page pending-page" id="P_PEND">
+  <div class="pending-card">
+    <div class="pend-ring">
+      <svg width="30" height="30" fill="none" stroke="var(--red)" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+      </svg>
+    </div>
+    <h2>بانتظار الموافقة</h2>
+    <p>تم إنشاء حسابك بنجاح.<br>في انتظار موافقة المشرف الرئيسي للوصول إلى النظام.</p>
+    <button class="btn btn-ow" style="margin-top:1.6rem" onclick="doLogout()">تسجيل خروج</button>
+  </div>
+</div>
+
+<!-- =========================================
+     PAGE: APP
+========================================= -->
+<div class="page app-shell" id="P_APP">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="SB">
+    <div class="sb-brand">
+      <div class="sb-mark" id="SB_MARK"><span id="SB_CHAR">أ</span></div>
+      <div>
+        <div class="sb-brand-name" id="SB_NAME">أعمدة البيت</div>
+        <div class="sb-brand-sub" id="SB_SUB">جميع أخشابك تحت سقف واحد</div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-grp">الرئيسية</div>
+      <button class="sb-item active" data-s="s_dash" onclick="goTo('s_dash','لوحة التحكم')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        لوحة التحكم
+      </button>
+      <div class="sb-grp">البيانات</div>
+      <button class="sb-item" data-s="s_clients" onclick="goTo('s_clients','الزبائن')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        الزبائن
+      </button>
+      <button class="sb-item" data-s="s_add" onclick="goTo('s_add','إضافة زبون')" id="NAV_ADD">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        إضافة زبون
+      </button>
+      <div class="sb-grp" id="SB_ADMIN_GRP">الإدارة</div>
+      <button class="sb-item" data-s="s_users" onclick="goTo('s_users','المستخدمون')" id="NAV_USERS">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        المستخدمون
+        <span class="sb-badge" id="PBADGE" style="display:none">0</span>
+      </button>
+      <button class="sb-item" data-s="s_settings" onclick="goTo('s_settings','الإعدادات')" id="NAV_SET">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        الإعدادات
+      </button>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-user-row">
+        <div class="sb-av" id="SB_AV">?</div>
+        <div style="min-width:0">
+          <div class="sb-uname" id="SB_UN">-</div>
+          <div class="sb-urole" id="SB_UR">-</div>
+        </div>
+      </div>
+      <button class="sb-out" onclick="doLogout()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        تسجيل خروج
+      </button>
+    </div>
+  </aside>
+
+  <div class="main" style="display:flex;flex-direction:column">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:.65rem">
+        <button class="menu-btn ico-btn" onclick="toggleSB()" style="border:none;background:none">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="tb-title" id="TB_TTL">لوحة التحكم</span>
+      </div>
+      <div class="tb-right">
+        <button class="ico-btn" onclick="toggleTheme()" id="THEME_BTN">
+          <svg id="THEME_ICO" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="area">
+
+      <!-- ====== DASHBOARD ====== -->
+      <div class="sec on" id="s_dash">
+        <div class="hero">
+          <div class="hero-in">
+            <div class="hero-rule"></div>
+            <h2>مرحباً في أعمدة البيت</h2>
+            <p>جميع أخشابك تحت سقف واحد — إدارة زبائنك باحترافية تامة</p>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-ico" style="background:rgba(192,57,43,.1)"><svg width="17" height="17" fill="none" stroke="var(--red)" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div class="stat-num" id="ST1">0</div>
+            <div class="stat-lbl">إجمالي الزبائن</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-ico" style="background:rgba(39,174,96,.1)"><svg width="17" height="17" fill="none" stroke="#27AE60" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="stat-num" id="ST2">0</div>
+            <div class="stat-lbl">زبائن نشطون</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-ico" style="background:rgba(41,128,185,.1)"><svg width="17" height="17" fill="none" stroke="#2980B9" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div class="stat-num" id="ST3">0</div>
+            <div class="stat-lbl">مستخدمون نشطون</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-ico" style="background:rgba(243,156,18,.1)"><svg width="17" height="17" fill="none" stroke="#F39C12" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div class="stat-num" id="ST4">0</div>
+            <div class="stat-lbl">طلبات معلقة</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <h3>آخر الزبائن المضافين</h3>
+            <button class="btn btn-ol btn-sm" onclick="goTo('s_clients','الزبائن')">عرض الكل</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="tbl">
+              <thead><tr><th>الاسم</th><th>الهاتف</th><th>العنوان</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+              <tbody id="DASH_TB"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== CLIENTS ====== -->
+      <div class="sec" id="s_clients">
+        <div class="sechd">
+          <h2>الزبائن</h2>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+            <span class="count-badge" id="C_CNT">0 زبون</span>
+            <button class="ico-btn" onclick="toggleView()" id="VIEW_BTN" title="تبديل العرض">
+              <svg id="VIEW_ICO" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button class="btn btn-red btn-sm" id="ADD_BTN" onclick="goTo('s_add','إضافة زبون')">+ إضافة زبون</button>
+          </div>
+        </div>
+        <div class="srch-wrap">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="SRCH" type="text" placeholder="ابحث بالاسم، الهاتف، العنوان، الكلمات المفتاحية..." oninput="runSearch()">
+          <span class="srch-hint">Ctrl+K</span>
+        </div>
+        <div class="chips">
+          <span style="font-size:.74rem;color:var(--txt3);font-weight:700">تصفية:</span>
+          <button class="chip on" onclick="setFilter('all',this)">الكل</button>
+          <button class="chip" onclick="setFilter('active',this)">نشط</button>
+          <button class="chip" onclick="setFilter('inactive',this)">غير نشط</button>
+          <select class="chip" id="SORT_SEL" onchange="runSearch()">
+            <option value="new">الأحدث</option>
+            <option value="old">الأقدم</option>
+            <option value="az">أبجدي</option>
+          </select>
+        </div>
+        <div id="C_CONT" class="grid"></div>
+      </div>
+
+      <!-- ====== ADD / EDIT ====== -->
+      <div class="sec" id="s_add">
+        <div class="sechd"><h2 id="FORM_TTL">إضافة زبون جديد</h2></div>
+        <div class="card" style="max-width:660px">
+          <div class="form-grid">
+            <div class="fg2 col2"><label class="lbl">اسم الزبون *</label><input class="fl" id="F_N" placeholder="الاسم الكامل"></div>
+            <div class="fg2"><label class="lbl">رقم الهاتف *</label><input class="fl" type="tel" id="F_PH" placeholder="+962..." dir="ltr"></div>
+            <div class="fg2"><label class="lbl">رابط الموقع</label><input class="fl" type="url" id="F_WEB" placeholder="https://..." dir="ltr"></div>
+            <div class="fg2 col2"><label class="lbl">العنوان / المنطقة</label><input class="fl" id="F_ADDR" placeholder="المدينة، المنطقة..."></div>
+            <div class="fg2 col2"><label class="lbl">رابط خرائط جوجل</label><input class="fl" id="F_MAP" placeholder="https://maps.google.com/..." dir="ltr"></div>
+            <div class="fg2 col2"><label class="lbl">كلمات مفتاحية (افصل بفاصلة)</label><input class="fl" id="F_TAGS" placeholder="خشب، ديكور، مطبخ..."></div>
+            <div class="fg2"><label class="lbl">الحالة</label><select class="fl" id="F_ST"><option value="active">نشط</option><option value="inactive">غير نشط</option></select></div>
+            <div class="fg2"><label class="lbl">رابط صورة الزبون</label><input class="fl" type="url" id="F_IMG" placeholder="https://..." dir="ltr"></div>
+            <div class="fg2 col2"><label class="lbl">ملاحظات</label><textarea class="fl" id="F_NOTES" rows="3" placeholder="ملاحظات إضافية..."></textarea></div>
+          </div>
+          <div style="display:flex;gap:.6rem;margin-top:.4rem;flex-wrap:wrap">
+            <button class="btn btn-red" id="SAVE_BTN" onclick="saveClient()">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              حفظ الزبون
+            </button>
+            <button class="btn btn-ol" onclick="goTo('s_clients','الزبائن')">إلغاء</button>
+          </div>
+          <input type="hidden" id="F_ID">
+        </div>
+      </div>
+
+      <!-- ====== DETAIL ====== -->
+      <div class="sec" id="s_det">
+        <div id="DET_BODY"></div>
+      </div>
+
+      <!-- ====== USERS ====== -->
+      <div class="sec" id="s_users">
+        <div class="sechd"><h2>إدارة المستخدمين</h2></div>
+        <!-- Pending -->
+        <div class="card" style="margin-bottom:.9rem">
+          <div class="card-hd">
+            <h3 style="color:#F39C12;font-size:.92rem;display:flex;align-items:center;gap:.4rem">
+              <span style="width:8px;height:8px;background:#F39C12;border-radius:50%;display:inline-block"></span>
+              طلبات بانتظار الموافقة
+            </h3>
+          </div>
+          <div id="PEND_LIST"></div>
+        </div>
+        <!-- All users -->
+        <div class="card">
+          <div class="card-hd"><h3>جميع المستخدمين المفعّلين</h3></div>
+          <div style="overflow-x:auto">
+            <table class="tbl">
+              <thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الدور</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+              <tbody id="USERS_TB"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== SETTINGS ====== -->
+      <div class="sec" id="s_settings">
+        <div class="sechd"><h2>الإعدادات</h2></div>
+        <div class="stabs">
+          <button class="stab on" onclick="sTab('t_fb',this)">Firebase</button>
+          <button class="stab" onclick="sTab('t_maps',this)">خرائط جوجل</button>
+          <button class="stab" onclick="sTab('t_look',this)">المظهر</button>
+          <button class="stab" onclick="sTab('t_co',this)">الشركة</button>
+        </div>
+        <div class="stabs-cont">
+          <!-- Firebase -->
+          <div class="ssec on" id="t_fb">
+            <div class="sc">
+              <div class="sc-title"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>إعداد Firebase</div>
+              <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap">
+                <span class="fb-dot fb-no" id="FB_STAT">● غير متصل</span>
+                <button class="btn btn-ol btn-sm" onclick="testFB()">اختبار الاتصال</button>
+              </div>
+              <div class="form-grid">
+                <div class="fg2"><label class="lbl">API Key</label><input class="fl" id="FB_K" placeholder="AIzaSy..." dir="ltr"></div>
+                <div class="fg2"><label class="lbl">Auth Domain</label><input class="fl" id="FB_D" placeholder="project.firebaseapp.com" dir="ltr"></div>
+                <div class="fg2"><label class="lbl">Project ID</label><input class="fl" id="FB_P" placeholder="my-project" dir="ltr"></div>
+                <div class="fg2"><label class="lbl">Storage Bucket</label><input class="fl" id="FB_S" placeholder="project.appspot.com" dir="ltr"></div>
+                <div class="fg2"><label class="lbl">Messaging Sender ID</label><input class="fl" id="FB_M" placeholder="123456789" dir="ltr"></div>
+                <div class="fg2"><label class="lbl">App ID</label><input class="fl" id="FB_A" placeholder="1:123:web:abc" dir="ltr"></div>
+              </div>
+              <div style="display:flex;gap:.6rem;margin-top:.5rem;flex-wrap:wrap">
+                <button class="btn btn-red" onclick="saveFB()">حفظ وتطبيق</button>
+                <button class="btn btn-ghost btn-sm" onclick="loadFBInputs()">استرجاع المحفوظ</button>
+              </div>
+              <div class="info-note">أنشئ مشروع Firebase على <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> ← فعّل Authentication (Email/Password) ← فعّل Firestore Database (ابدأ في وضع الاختبار) ← انسخ بيانات الـ Config وألصقها هنا.</div>
+            </div>
+          </div>
+          <!-- Maps -->
+          <div class="ssec" id="t_maps">
+            <div class="sc">
+              <div class="sc-title"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>مفتاح خرائط جوجل</div>
+              <div class="fg2"><label class="lbl">Google Maps API Key</label><input class="fl" id="MAPS_K" placeholder="AIzaSy..." dir="ltr"></div>
+              <button class="btn btn-red" onclick="saveMaps()">حفظ المفتاح</button>
+            </div>
+          </div>
+          <!-- Appearance -->
+          <div class="ssec" id="t_look">
+            <div class="sc">
+              <div class="sc-title"><div class="sc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>المظهر والألوان</div>
+              <div class="cr"><span>الوضع الداكن</span><label class="sw"><input type="checkbox" id="DM_SW" onchange="toggleTheme()"><span class="sw-sl"></span></label></div>
+              <div class="cr"><span>اللون الرئيسي</span><input type="color" id="CP_R" value="#C0392B" oninput="setCV('--red',this.value)"></div>
+              <div class="cr"><span>لون الخلفية</span><input type="color" id="CP_B" value="#F7F7F7" oninput="setCV('--bg',this.value)"></div>
+              <div class="cr"><span>لون البطاقات</span><input type="color" id="CP_C" value="#FFFFFF" oninput="setCV('--card',this.value)"></div>
+              <div style="display:flex;gap:.55rem;margin-top:.8rem;flex-wrap:wrap">
+                <button class="btn btn-red btn-sm" onclick="saveColors()">حفظ الألوان</button>
+                <button class="btn btn-ol btn-sm" onclick="resetColors()">إعادة الافتراضي</button>
+              </div>
+            </div>
+          </div>
+          <!-- Company -->
+          <div class="ssec" id="t_co">
+            <div class="sc">
+              <div class="sc-title"><div class="sc-ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>معلومات الشركة</div>
+              <div class="fg2"><label class="lbl">اسم الشركة</label><input class="fl" id="CO_N" value="أعمدة البيت"></div>
+              <div class="fg2"><label class="lbl">الشعار / السلوجن</label><input class="fl" id="CO_SL" value="جميع أخشابك تحت سقف واحد"></div>
+              <div class="fg2"><label class="lbl">رابط الشعار (صورة)</label><input class="fl" id="CO_LOGO" placeholder="https://..." dir="ltr"></div>
+              <div class="fg2">
+                <label class="lbl">أو ارفع الشعار من جهازك</label>
+                <input type="file" id="CO_FILE" accept="image/*" onchange="previewLogo(event)" style="font-size:.8rem;color:var(--txt3)">
+              </div>
+              <div id="LOGO_PRV" style="display:none;margin:.5rem 0"><img id="LOGO_IMG" style="width:50px;height:50px;border-radius:10px;border:2px solid var(--red);object-fit:contain;background:var(--wht2)"></div>
+              <button class="btn btn-red" onclick="saveCoInfo()">حفظ معلومات الشركة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /area -->
+  </div><!-- /main -->
+</div><!-- /P_APP -->
+
+<!-- CONFIRM MODAL -->
+<div class="mbg" id="CONF_BG">
+  <div class="mbox">
+    <div class="mhd">
+      <h3 id="CONF_T">تأكيد</h3>
+      <button class="btn btn-ghost btn-sm" onclick="closeConf()" style="border-radius:50%;width:28px;height:28px;padding:0;font-size:1rem">✕</button>
+    </div>
+    <div class="mbody" id="CONF_M"></div>
+    <div class="mft">
+      <button class="btn btn-ol btn-sm" onclick="closeConf()">إلغاء</button>
+      <button class="btn btn-danger btn-sm" id="CONF_OK">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import{initializeApp,getApps}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import{getFirestore,collection,doc,setDoc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+window._FB={initializeApp,getApps,getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,getFirestore,collection,doc,setDoc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp};
+</script>
+
+<script>
+/* ============================================================
+   AMEDAT AL-BAIT — Complete Application Logic
+   v3.0 — Fixed auth flow, hidden internal data on login screen
+============================================================ */
+
+// ── STATE ──
+const FB = ()=>window._FB;
+let _app=null, _auth=null, _db=null;
+let _cu = null;          // current user object
+let _clients = [];
+let _users   = [];
+let _filter  = 'all';
+let _grid    = true;
+let _editId  = null;
+let _confCB  = null;
+let _unsubC  = null;
+let _unsubU  = null;
+
+// ── DEMO MODE (no Firebase) ──
+let DEMO = false;
+let _dc  = [];  // demo clients
+let _du  = [];  // demo users
+
+function loadDemo(){
+  try{ _dc=JSON.parse(localStorage.getItem('_dc')||'[]'); }catch(e){ _dc=[]; }
+  try{ _du=JSON.parse(localStorage.getItem('_du')||'[]'); }catch(e){ _du=[]; }
+}
+function saveDemo(){ localStorage.setItem('_dc',JSON.stringify(_dc)); localStorage.setItem('_du',JSON.stringify(_du)); }
+
+// ── SHOW PAGE (only one .show at a time) ──
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('show');
+    // reset display so CSS !important works
+    p.style.display='';
+  });
+  const el=document.getElementById(id);
+  if(el) el.classList.add('show');
+}
+
+// ── GOTO SECTION ──
+window.goTo=function(secId,title){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  const sec=document.getElementById(secId);
+  if(sec) sec.classList.add('on');
+  const btn=document.querySelector(`[data-s="${secId}"]`);
+  if(btn) btn.classList.add('active');
+  const ttl=document.getElementById('TB_TTL');
+  if(ttl) ttl.textContent=title||'';
+  if(secId==='s_clients') runSearch();
+  if(secId==='s_add' && !_editId) clearForm();
+  if(secId==='s_users' && _cu?.role==='admin') renderUsers();
+  closeSB();
+};
+
+// ── FIREBASE INIT ──
+let _fbReady=false;
+function initFB(){
+  if(!window._FB) return false;
+  const raw=localStorage.getItem('_fbconf');
+  if(!raw) return false;
+  let cfg;
+  try{ cfg=JSON.parse(raw); }catch(e){ return false; }
+  if(!cfg.apiKey) return false;
+  try{
+    const existing=window._FB.getApps();
+    _app = existing.length>0 ? existing[0] : window._FB.initializeApp(cfg);
+    _auth=window._FB.getAuth(_app);
+    _db  =window._FB.getFirestore(_app);
+    _fbReady=true;
+    fbDot(true);
+    return true;
+  }catch(e){ fbDot(false); return false; }
+}
+function fbDot(ok){
+  const el=document.getElementById('FB_STAT');
+  if(!el) return;
+  el.textContent=ok?'● متصل':'● غير متصل';
+  el.className='fb-dot '+(ok?'fb-ok':'fb-no');
+}
+
+// ── BOOT ──
+function boot(){
+  loadDemo();
+  applyTheme();
+  applyColors();
+  applyFont();
+  applyCoInfo();
+
+  // Wait for Firebase SDK to load (it's a module, loads async)
+  function tryInit(){
+    if(!window._FB){ setTimeout(tryInit,80); return; }
+    const ok=initFB();
+    if(!ok){
+      // Demo mode
+      DEMO=true;
+      showToast('وضع تجريبي — أضف Firebase من الإعدادات للمزامنة','i');
+      // Check if there's a saved demo session
+      const saved=localStorage.getItem('_dcu');
+      if(saved){
+        try{
+          const u=JSON.parse(saved);
+          if(u && u.status){
+            _cu=u;
+            _clients=[..._dc];
+            _users=[..._du];
+            handleAuth(u);
+            return;
+          }
+        }catch(e){}
+      }
+      showPage('P_LOGIN');
+    } else {
+      window._FB.onAuthStateChanged(_auth, async fbUser=>{
+        if(!fbUser){ showPage('P_LOGIN'); return; }
+        try{
+          const snap=await window._FB.getDoc(window._FB.doc(_db,'users',fbUser.uid));
+          if(!snap.exists()){ await window._FB.signOut(_auth); showPage('P_LOGIN'); return; }
+          const ud={uid:fbUser.uid,email:fbUser.email,...snap.data()};
+          _cu=ud;
+          handleAuth(ud);
+        }catch(e){ showPage('P_LOGIN'); }
+      });
+    }
+  }
+  tryInit();
+}
+
+// ── HANDLE AUTH RESULT ──
+function handleAuth(ud){
+  // CRITICAL: Check status before showing ANYTHING
+  if(!ud || !ud.status){
+    showPage('P_LOGIN');
+    return;
+  }
+  if(ud.status==='pending'){
+    showPage('P_PEND');  // ← Show pending screen, NOT dashboard
+    return;
+  }
+  if(ud.status==='banned'){
+    toast('حسابك محظور. تواصل مع المشرف.','e');
+    doLogout();
+    return;
+  }
+  if(ud.status!=='approved'){
+    showPage('P_PEND');
+    return;
+  }
+  // Only approved users reach here
+  showPage('P_APP');
+  setupAppUI();
+  subscribeData();
+  goTo('s_dash','لوحة التحكم');
+}
+
+// ── SETUP APP UI ──
+function setupAppUI(){
+  if(!_cu) return;
+  const n=_cu.name||_cu.email||'مستخدم';
+  g('SB_UN').textContent=n;
+  g('SB_UR').textContent=rLabel(_cu.role);
+  g('SB_AV').textContent=n[0].toUpperCase();
+  const isA=_cu.role==='admin', isAs=_cu.role==='assistant';
+  const canWrite=isA||isAs;
+  show('NAV_ADD',canWrite);
+  show('NAV_USERS',isA);
+  show('NAV_SET',isA);
+  show('SB_ADMIN_GRP',isA);
+  show('ADD_BTN',canWrite);
+  loadFBInputs();
+  loadMapsKey();
+  loadCoInputs();
+  loadColorInputs();
+  // sync dark mode switch
+  const dm=g('DM_SW');
+  if(dm) dm.checked=(document.documentElement.getAttribute('data-theme')==='dark');
+}
+function rLabel(r){ return r==='admin'?'مشرف رئيسي':r==='assistant'?'مساعد مشرف':'مستخدم'; }
+function show(id,vis){ const el=g(id); if(el) el.style.display=vis?'':'none'; }
+
+// ── SUBSCRIBE DATA ──
+function subscribeData(){
+  if(DEMO){ _clients=[..._dc]; _users=[..._du]; renderDash(); return; }
+  if(!_db) return;
+  // unsubscribe previous listeners
+  if(_unsubC){ _unsubC(); _unsubC=null; }
+  if(_unsubU){ _unsubU(); _unsubU=null; }
+  _unsubC=window._FB.onSnapshot(
+    window._FB.query(window._FB.collection(_db,'clients'),window._FB.orderBy('createdAt','desc')),
+    snap=>{ _clients=snap.docs.map(d=>({id:d.id,...d.data()})); renderDash(); runSearch(); },
+    ()=>{}
+  );
+  if(_cu?.role==='admin'){
+    _unsubU=window._FB.onSnapshot(
+      window._FB.collection(_db,'users'),
+      snap=>{ _users=snap.docs.map(d=>({id:d.id,...d.data()})); renderUsers(); updatePBadge(); },
+      ()=>{}
+    );
+  }
+}
+
+// ── LOGIN ──
+window.doLogin=async function(){
+  const email=g('LE').value.trim();
+  const pass =g('LP').value;
+  const errEl=g('LE_ERR');
+  errEl.style.display='none';
+  if(!email||!pass){ showErr(errEl,'أدخل البريد وكلمة المرور'); return; }
+  setBtnLoading('LBtn',true);
+  try{
+    if(DEMO||!_auth){
+      const u=_du.find(x=>x.email===email && x.password===pass);
+      if(!u){ showErr(errEl,'بيانات الدخول غير صحيحة'); setBtnLoading('LBtn',false); return; }
+      _cu=u; _clients=[..._dc]; _users=[..._du];
+      localStorage.setItem('_dcu',JSON.stringify(u));
+      handleAuth(u);
+    }else{
+      await window._FB.signInWithEmailAndPassword(_auth,email,pass);
+      // onAuthStateChanged will handle the rest
+    }
+  }catch(err){ showErr(errEl,fbErr(err.code)); }
+  setBtnLoading('LBtn',false,'دخول');
+};
+
+// ── REGISTER ──
+window.doReg=async function(){
+  const name =g('RN').value.trim();
+  const email=g('RE').value.trim();
+  const phone=g('RP').value.trim();
+  const pass =g('RPW').value;
+  const errEl=g('RE_ERR');
+  errEl.style.display='none';
+  if(!name||!email||!pass){ showErr(errEl,'يرجى تعبئة جميع الحقول المطلوبة'); return; }
+  if(pass.length<6){ showErr(errEl,'كلمة المرور يجب أن تكون 6 أحرف على الأقل'); return; }
+  setBtnLoading('RBtn',true);
+  try{
+    if(DEMO||!_auth){
+      if(_du.find(x=>x.email===email)){ showErr(errEl,'البريد الإلكتروني مسجل مسبقاً'); setBtnLoading('RBtn',false,'إنشاء الحساب'); return; }
+      const isFirst=_du.length===0;
+      const nu={
+        id:'u'+Date.now(), uid:'u'+Date.now(),
+        name, email, phone, password:pass,
+        role:isFirst?'admin':'viewer',
+        status:isFirst?'approved':'pending',
+        createdAt:new Date().toISOString()
+      };
+      _du.push(nu); saveDemo();
+      _cu=nu; _clients=[..._dc]; _users=[..._du];
+      localStorage.setItem('_dcu',JSON.stringify(nu));
+      handleAuth(nu);  // ← goes to pending screen if not approved
+    }else{
+      // Check if first user
+      const snap=await window._FB.getDocs(window._FB.collection(_db,'users'));
+      const isFirst=snap.empty;
+      const cred=await window._FB.createUserWithEmailAndPassword(_auth,email,pass);
+      const ud={name,email,phone,role:isFirst?'admin':'viewer',status:isFirst?'approved':'pending',createdAt:window._FB.serverTimestamp()};
+      await window._FB.setDoc(window._FB.doc(_db,'users',cred.user.uid),ud);
+      // onAuthStateChanged fires and calls handleAuth → pending screen
+    }
+  }catch(err){ showErr(errEl,fbErr(err.code)); }
+  setBtnLoading('RBtn',false,'إنشاء الحساب');
+};
+
+// ── LOGOUT ──
+window.doLogout=async function(){
+  if(_unsubC){ _unsubC(); _unsubC=null; }
+  if(_unsubU){ _unsubU(); _unsubU=null; }
+  _cu=null; _clients=[]; _users=[];
+  if(DEMO){ localStorage.removeItem('_dcu'); showPage('P_LOGIN'); return; }
+  try{ if(_auth) await window._FB.signOut(_auth); }catch(e){}
+  showPage('P_LOGIN');
+};
+
+// ── NAVIGATE helpers ──
+window.gotoLogin=function(){ g('LE').value=''; g('LP').value=''; g('LE_ERR').style.display='none'; showPage('P_LOGIN'); };
+window.gotoReg  =function(){ g('RE').value=''; g('RPW').value=''; g('RE_ERR').style.display='none'; showPage('P_REG'); };
+
+// ── DASHBOARD ──
+function renderDash(){
+  g('ST1').textContent=_clients.length;
+  g('ST2').textContent=_clients.filter(c=>c.status==='active').length;
+  g('ST3').textContent=_users.filter(u=>u.status==='approved').length;
+  g('ST4').textContent=_users.filter(u=>u.status==='pending').length;
+  const tb=g('DASH_TB');
+  const rec=_clients.slice(0,6);
+  if(!rec.length){ tb.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--txt3);padding:2rem">لا يوجد زبائن بعد. أضف أول زبون!</td></tr>'; return; }
+  tb.innerHTML=rec.map(c=>`<tr style="cursor:pointer" onclick="openDetail('${c.id}')">
+    <td><strong>${xe(c.name)}</strong></td>
+    <td dir="ltr" style="font-size:.79rem">${xe(c.phone||'-')}</td>
+    <td style="font-size:.79rem;color:var(--txt3)">${xe(c.address||'-')}</td>
+    <td><span class="sbadge ${c.status==='active'?'act':'inact'}">${c.status==='active'?'نشط':'غير نشط'}</span></td>
+    <td style="font-size:.72rem;color:var(--txt3)">${fdate(c.createdAt)}</td>
+  </tr>`).join('');
+}
+
+// ── SEARCH ──
+window.runSearch=function(){
+  const q=(g('SRCH')?.value||'').toLowerCase().trim();
+  const sort=g('SORT_SEL')?.value||'new';
+  let res=[..._clients];
+  if(_filter!=='all') res=res.filter(c=>c.status===_filter);
+  if(q) res=res.filter(c=>[c.name,c.phone,c.website,c.address,c.notes,...(c.tags||[])].join(' ').toLowerCase().includes(q));
+  if(sort==='old') res.sort((a,b)=>ts(a.createdAt)-ts(b.createdAt));
+  else if(sort==='az') res.sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
+  else res.sort((a,b)=>ts(b.createdAt)-ts(a.createdAt));
+  const cnt=g('C_CNT');
+  if(cnt) cnt.textContent=res.length+' زبون';
+  const cont=g('C_CONT');
+  if(!cont) return;
+  cont.className=_grid?'grid':'list-view';
+  cont.innerHTML=res.length
+    ? res.map((c,i)=>cardHTML(c,q,i)).join('')
+    : '<div class="empty" style="grid-column:1/-1"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><h4>لا توجد نتائج</h4><p style="font-size:.81rem">جرّب كلمات بحث مختلفة</p></div>';
+};
+window.setFilter=function(f,el){
+  _filter=f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  runSearch();
+};
+
+// ── CLIENT CARD HTML ──
+function cardHTML(c,q,i){
+  const canW=_cu?.role==='admin'||_cu?.role==='assistant';
+  const av=c.photo?`<img src="${xe(c.photo)}" alt="">`:(c.name||'?')[0].toUpperCase();
+  const nm=q?hlText(xe(c.name||''),q):xe(c.name||'');
+  const ph=q?hlText(xe(c.phone||''),q):xe(c.phone||'');
+  const tags=(c.tags||[]).map(t=>`<span class="tag">${xe(t)}</span>`).join('');
+  return `<div class="cc" style="animation:floatUp .32s ${i*.04}s ease both" onclick="openDetail('${c.id}')">
+    <div class="cc-hd">
+      <div class="cc-av">${av}</div>
+      <div style="min-width:0;flex:1"><div class="cc-name">${nm}</div><div class="cc-date">${fdate(c.createdAt)}</div></div>
+      <span class="sbadge ${c.status==='active'?'act':'inact'}">${c.status==='active'?'نشط':'غير نشط'}</span>
+    </div>
+    ${c.phone?`<div class="cc-row"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.31 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.22 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:${xe(c.phone)}" onclick="event.stopPropagation()" dir="ltr">${ph}</a></div>`:''}
+    ${c.website?`<div class="cc-row"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg><a href="${xe(c.website)}" target="_blank" onclick="event.stopPropagation()">${xe(c.website).replace(/^https?:\/\//,'').slice(0,36)}</a></div>`:''}
+    ${c.address?`<div class="cc-row"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${xe(c.address)}</div>`:''}
+    ${tags?`<div class="cc-tags">${tags}</div>`:''}
+    ${canW?`<div class="cc-ft">
+      <button class="btn btn-ol btn-sm" onclick="event.stopPropagation();editClient('${c.id}')">تعديل</button>
+      <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();confirmDelete('${c.id}','${xe(c.name)}')">حذف</button>
+    </div>`:''}
+  </div>`;
+}
+
+// ── CLIENT DETAIL ──
+window.openDetail=function(id){
+  const c=_clients.find(x=>x.id===id); if(!c) return;
+  const canW=_cu?.role==='admin'||_cu?.role==='assistant';
+  const mKey=localStorage.getItem('_mapskey')||'';
+  const av=c.photo?`<img src="${xe(c.photo)}" alt="">`:(c.name||'?')[0].toUpperCase();
+  let mapHtml='';
+  if(c.mapLink) mapHtml=`<div class="map-box"><iframe src="${xe(c.mapLink)}" allowfullscreen loading="lazy"></iframe></div>`;
+  else if(c.address&&mKey) mapHtml=`<div class="map-box"><iframe src="https://www.google.com/maps/embed/v1/place?key=${mKey}&q=${encodeURIComponent(c.address)}" allowfullscreen loading="lazy"></iframe></div>`;
+  else if(c.address) mapHtml=`<div style="text-align:center;padding:1.4rem;background:var(--wht2);border-radius:var(--r);border:1px dashed var(--border)"><p style="font-size:.79rem;color:var(--txt3);margin-bottom:.7rem">أضف Google Maps API Key في الإعدادات لعرض الخريطة</p><a href="https://maps.google.com/?q=${encodeURIComponent(c.address)}" target="_blank" class="btn btn-ol btn-sm" style="display:inline-flex">فتح في خرائط جوجل ↗</a></div>`;
+  const tags=(c.tags||[]).map(t=>`<span class="tag">${xe(t)}</span>`).join('');
+  g('DET_BODY').innerHTML=`
+    <div class="det-hero">
+      <div class="det-in">
+        <div class="det-av">${av}</div>
+        <div><div class="det-name">${xe(c.name)}</div><span class="sbadge ${c.status==='active'?'act':'inact'}" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2);margin-top:.3rem;display:inline-flex">${c.status==='active'?'نشط':'غير نشط'}</span></div>
+        ${canW?`<div style="margin-right:auto;display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-ow btn-sm" onclick="editClient('${c.id}')">تعديل</button>
+          <button class="btn btn-sm" style="background:rgba(192,57,43,.65);color:#fff" onclick="confirmDelete('${c.id}','${xe(c.name)}')">حذف</button>
+        </div>`:''}
+      </div>
+    </div>
+    <div class="det-grid">
+      <div class="ib">
+        <div class="ib-title"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>معلومات الاتصال</div>
+        <div class="ir"><span class="ik">الهاتف</span><span class="iv"><a href="tel:${xe(c.phone||'')}" style="color:var(--red)">${xe(c.phone||'-')}</a></span></div>
+        <div class="ir"><span class="ik">الموقع</span><span class="iv"><a href="${xe(c.website||'#')}" target="_blank" style="color:var(--red)">${xe(c.website||'-')}</a></span></div>
+        <div class="ir"><span class="ik">العنوان</span><span class="iv rtl">${xe(c.address||'-')}</span></div>
+        <div class="ir"><span class="ik">تاريخ الإضافة</span><span class="iv">${fdate(c.createdAt)}</span></div>
+        <div class="ir"><span class="ik">أضافه</span><span class="iv rtl">${xe(c.addedBy||'-')}</span></div>
+        ${c.notes?`<div class="ir" style="flex-direction:column;align-items:flex-start;gap:.25rem"><span class="ik">ملاحظات</span><span style="font-size:.81rem;line-height:1.75;color:var(--txt)">${xe(c.notes)}</span></div>`:''}
+        ${tags?`<div style="margin-top:.55rem"><div style="font-size:.72rem;color:var(--txt3);font-weight:700;margin-bottom:.3rem">الكلمات المفتاحية</div><div class="cc-tags">${tags}</div></div>`:''}
+      </div>
+      <div>${mapHtml?`<div class="ib">${mapHtml}</div>`:''}</div>
+    </div>
+    <div style="margin-top:.9rem"><button class="btn btn-ol btn-sm" onclick="goTo('s_clients','الزبائن')">← العودة للزبائن</button></div>`;
+  goTo('s_det','تفاصيل الزبون');
+};
+
+// ── ADD / EDIT CLIENT ──
+window.editClient=function(id){
+  const c=_clients.find(x=>x.id===id); if(!c) return;
+  _editId=id;
+  g('FORM_TTL').textContent='تعديل بيانات الزبون';
+  g('F_ID').value=id;
+  g('F_N').value=c.name||'';
+  g('F_PH').value=c.phone||'';
+  g('F_WEB').value=c.website||'';
+  g('F_ADDR').value=c.address||'';
+  g('F_MAP').value=c.mapLink||'';
+  g('F_TAGS').value=(c.tags||[]).join(', ');
+  g('F_ST').value=c.status||'active';
+  g('F_NOTES').value=c.notes||'';
+  g('F_IMG').value=c.photo||'';
+  goTo('s_add','تعديل بيانات الزبون');
+};
+function clearForm(){
+  _editId=null;
+  g('FORM_TTL').textContent='إضافة زبون جديد';
+  ['F_ID','F_N','F_PH','F_WEB','F_ADDR','F_MAP','F_TAGS','F_NOTES','F_IMG'].forEach(id=>{ const el=g(id); if(el) el.value=''; });
+  const st=g('F_ST'); if(st) st.value='active';
+}
+window.saveClient=async function(){
+  const name=g('F_N').value.trim();
+  const phone=g('F_PH').value.trim();
+  if(!name||!phone){ toast('الاسم ورقم الهاتف مطلوبان','w'); return; }
+  const tags=g('F_TAGS').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const data={
+    name,phone,
+    website:g('F_WEB').value.trim(),
+    address:g('F_ADDR').value.trim(),
+    mapLink:g('F_MAP').value.trim(),
+    tags,
+    status:g('F_ST').value,
+    notes:g('F_NOTES').value.trim(),
+    photo:g('F_IMG').value.trim(),
+    addedBy:_cu?.name||_cu?.email||'مجهول',
+    updatedAt:DEMO?new Date().toISOString():window._FB.serverTimestamp()
+  };
+  const eid=g('F_ID').value;
+  setBtnLoading('SAVE_BTN',true);
+  try{
+    if(DEMO){
+      if(eid){ const i=_dc.findIndex(c=>c.id===eid); if(i>=0) _dc[i]={..._dc[i],...data}; }
+      else{ data.id='c'+Date.now(); data.createdAt=new Date().toISOString(); _dc.unshift(data); }
+      saveDemo(); _clients=[..._dc]; renderDash();
+    }else{
+      if(eid) await window._FB.updateDoc(window._FB.doc(_db,'clients',eid),data);
+      else{ data.createdAt=window._FB.serverTimestamp(); await window._FB.addDoc(window._FB.collection(_db,'clients'),data); }
+    }
+    toast(eid?'تم تحديث بيانات الزبون':'تمت إضافة الزبون بنجاح','s');
+    _editId=null;
+    goTo('s_clients','الزبائن');
+  }catch(e){ toast('خطأ في الحفظ: '+e.message,'e'); }
+  setBtnLoading('SAVE_BTN',false,'حفظ الزبون');
+};
+window.confirmDelete=function(id,name){
+  showConf('حذف الزبون',`هل تريد حذف "${name}"؟ لا يمكن التراجع عن هذا الإجراء.`,async()=>{
+    try{
+      if(DEMO){ _dc=_dc.filter(c=>c.id!==id); saveDemo(); _clients=[..._dc]; renderDash(); runSearch(); }
+      else await window._FB.deleteDoc(window._FB.doc(_db,'clients',id));
+      toast('تم حذف الزبون','s');
+      goTo('s_clients','الزبائن');
+    }catch(e){ toast('خطأ: '+e.message,'e'); }
+  });
+};
+
+// ── USERS ──
+function renderUsers(){
+  const pend=_users.filter(u=>u.status==='pending');
+  const rest=_users.filter(u=>u.status!=='pending');
+  const pl=g('PEND_LIST');
+  if(pl) pl.innerHTML=pend.length
+    ? pend.map(u=>`<div class="pend-row">
+        <div><strong style="font-size:.86rem">${xe(u.name||u.email)}</strong><span style="font-size:.74rem;color:var(--txt3);margin-right:.4rem">${xe(u.email)}</span>${u.phone?`<span style="font-size:.74rem;color:var(--txt3)" dir="ltr">${xe(u.phone)}</span>`:''}</div>
+        <div style="display:flex;gap:.38rem"><button class="btn btn-ok btn-sm" onclick="approveUser('${u.id||u.uid}')">موافقة</button><button class="btn btn-danger btn-sm" onclick="rejectUser('${u.id||u.uid}')">رفض</button></div>
+      </div>`).join('')
+    : '<p style="color:var(--txt3);font-size:.81rem;text-align:center;padding:.8rem">لا توجد طلبات معلقة ✓</p>';
+
+  const tb=g('USERS_TB');
+  if(tb) tb.innerHTML=rest.length
+    ? rest.map(u=>`<tr>
+        <td><strong>${xe(u.name||'-')}</strong></td>
+        <td dir="ltr" style="font-size:.78rem">${xe(u.email||'-')}</td>
+        <td dir="ltr">${xe(u.phone||'-')}</td>
+        <td><span class="rb ${u.role==='admin'?'rb-admin':u.role==='assistant'?'rb-asst':'rb-view'}">${rLabel(u.role)}</span></td>
+        <td><span class="sbadge ${u.status==='approved'?'act':'inact'}">${u.status==='approved'?'مفعّل':xe(u.status)}</span></td>
+        <td><div style="display:flex;gap:.3rem;flex-wrap:wrap">
+          ${(u.uid||u.id)!==_cu?.uid?`
+            ${u.role!=='admin'?`<button class="btn btn-ol btn-sm" onclick="promoteUser('${u.id||u.uid}','${u.role}')">ترقية</button>`:''}
+            ${u.role!=='viewer'?`<button class="btn btn-ghost btn-sm" onclick="demoteUser('${u.id||u.uid}','${u.role}')">تخفيض</button>`:''}
+            <button class="btn btn-danger btn-sm" onclick="banUser('${u.id||u.uid}')">حظر</button>
+          `:'<span style="font-size:.72rem;color:var(--txt3)">أنت</span>'}
+        </div></td>
+      </tr>`).join('')
+    : '<tr><td colspan="6" style="text-align:center;color:var(--txt3);padding:2rem">لا يوجد مستخدمون مفعّلون بعد</td></tr>';
+}
+function updatePBadge(){
+  const n=_users.filter(u=>u.status==='pending').length;
+  const b=g('PBADGE'); if(b){ b.style.display=n?'inline':'none'; b.textContent=n; }
+  const s=g('ST4'); if(s) s.textContent=n;
+}
+window.approveUser=async function(uid){
+  try{
+    if(DEMO){ const u=_du.find(x=>x.id===uid||x.uid===uid); if(u){u.status='approved';u.role=u.role||'viewer';} saveDemo(); _users=[..._du]; renderUsers(); updatePBadge(); toast('تمت الموافقة على المستخدم','s'); return; }
+    await window._FB.updateDoc(window._FB.doc(_db,'users',uid),{status:'approved'}); toast('تمت الموافقة','s');
+  }catch(e){ toast('خطأ: '+e.message,'e'); }
+};
+window.rejectUser=function(uid){
+  showConf('رفض الطلب','رفض وحذف هذا الحساب نهائياً؟',async()=>{
+    try{
+      if(DEMO){ _du=_du.filter(x=>x.id!==uid&&x.uid!==uid); saveDemo(); _users=[..._du]; renderUsers(); updatePBadge(); return; }
+      await window._FB.deleteDoc(window._FB.doc(_db,'users',uid)); toast('تم رفض الطلب','i');
+    }catch(e){ toast('خطأ','e'); }
+  });
+};
+window.promoteUser=async function(uid,role){
+  const nr=role==='viewer'?'assistant':'admin';
+  try{
+    if(DEMO){ const u=_du.find(x=>x.id===uid||x.uid===uid); if(u) u.role=nr; saveDemo(); _users=[..._du]; renderUsers(); toast('تم ترقية المستخدم','s'); return; }
+    await window._FB.updateDoc(window._FB.doc(_db,'users',uid),{role:nr}); toast('تم ترقية المستخدم','s');
+  }catch(e){ toast('خطأ','e'); }
+};
+window.demoteUser=async function(uid,role){
+  const nr=role==='admin'?'assistant':'viewer';
+  try{
+    if(DEMO){ const u=_du.find(x=>x.id===uid||x.uid===uid); if(u) u.role=nr; saveDemo(); _users=[..._du]; renderUsers(); return; }
+    await window._FB.updateDoc(window._FB.doc(_db,'users',uid),{role:nr}); toast('تم تخفيض الدور','i');
+  }catch(e){ toast('خطأ','e'); }
+};
+window.banUser=function(uid){
+  showConf('حظر المستخدم','حظر هذا المستخدم من النظام؟',async()=>{
+    try{
+      if(DEMO){ const u=_du.find(x=>x.id===uid||x.uid===uid); if(u) u.status='banned'; saveDemo(); _users=[..._du]; renderUsers(); return; }
+      await window._FB.updateDoc(window._FB.doc(_db,'users',uid),{status:'banned'}); toast('تم الحظر','w');
+    }catch(e){ toast('خطأ','e'); }
+  });
+};
+
+// ── SETTINGS ──
+window.sTab=function(id,el){
+  document.querySelectorAll('.ssec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('on'));
+  g(id).classList.add('on'); el.classList.add('on');
+};
+window.saveFB=function(){
+  const cfg={apiKey:g('FB_K').value.trim(),authDomain:g('FB_D').value.trim(),projectId:g('FB_P').value.trim(),storageBucket:g('FB_S').value.trim(),messagingSenderId:g('FB_M').value.trim(),appId:g('FB_A').value.trim()};
+  if(!cfg.apiKey){ toast('أدخل API Key على الأقل','w'); return; }
+  localStorage.setItem('_fbconf',JSON.stringify(cfg));
+  _fbReady=false;
+  const ok=initFB();
+  if(ok){ toast('تم حفظ Firebase وتطبيقه بنجاح','s'); DEMO=false; }
+  else toast('فشل الاتصال بـ Firebase. تحقق من البيانات.','e');
+};
+window.testFB=function(){
+  _fbReady=false;
+  const ok=initFB();
+  toast(ok?'الاتصال بـ Firebase ناجح ✓':'فشل الاتصال. تحقق من البيانات.',ok?'s':'e');
+};
+window.loadFBInputs=function(){
+  const raw=localStorage.getItem('_fbconf'); if(!raw) return;
+  try{ const c=JSON.parse(raw);
+    g('FB_K').value=c.apiKey||'';g('FB_D').value=c.authDomain||'';g('FB_P').value=c.projectId||'';
+    g('FB_S').value=c.storageBucket||'';g('FB_M').value=c.messagingSenderId||'';g('FB_A').value=c.appId||'';
+    fbDot(!!c.apiKey);
+  }catch(e){}
+};
+window.saveMaps=function(){ localStorage.setItem('_mapskey',g('MAPS_K').value.trim()); toast('تم حفظ مفتاح الخرائط','s'); };
+function loadMapsKey(){ const k=localStorage.getItem('_mapskey')||''; const el=g('MAPS_K'); if(el) el.value=k; }
+window.setCV=function(v,val){ document.documentElement.style.setProperty(v,val); };
+window.saveColors=function(){
+  const c={r:g('CP_R').value,b:g('CP_B').value,cc:g('CP_C').value};
+  localStorage.setItem('_colors',JSON.stringify(c)); toast('تم حفظ الألوان','s');
+};
+window.resetColors=function(){
+  localStorage.removeItem('_colors');
+  document.documentElement.style.removeProperty('--red');
+  document.documentElement.style.removeProperty('--bg');
+  document.documentElement.style.removeProperty('--card');
+  const el=g('CP_R'); if(el) el.value='#C0392B';
+  const el2=g('CP_B'); if(el2) el2.value='#F7F7F7';
+  const el3=g('CP_C'); if(el3) el3.value='#FFFFFF';
+  toast('تم إعادة الألوان الافتراضية','i');
+};
+function applyColors(){
+  const raw=localStorage.getItem('_colors'); if(!raw) return;
+  try{ const c=JSON.parse(raw);
+    if(c.r){ setCV('--red',c.r); const el=g('CP_R'); if(el) el.value=c.r; }
+    if(c.b){ setCV('--bg',c.b);  const el=g('CP_B'); if(el) el.value=c.b; }
+    if(c.cc){ setCV('--card',c.cc); const el=g('CP_C'); if(el) el.value=c.cc; }
+  }catch(e){}
+}
+function loadColorInputs(){
+  const raw=localStorage.getItem('_colors'); if(!raw) return;
+  try{ const c=JSON.parse(raw);
+    const e1=g('CP_R'); if(e1&&c.r) e1.value=c.r;
+    const e2=g('CP_B'); if(e2&&c.b) e2.value=c.b;
+    const e3=g('CP_C'); if(e3&&c.cc) e3.value=c.cc;
+  }catch(e){}
+}
+function setCV(v,val){ document.documentElement.style.setProperty(v,val); }
+window.saveCoInfo=function(){
+  const n=g('CO_N').value.trim()||'أعمدة البيت';
+  const sl=g('CO_SL').value.trim()||'جميع أخشابك تحت سقف واحد';
+  const logo=g('CO_LOGO').value.trim();
+  localStorage.setItem('_coinfo',JSON.stringify({n,sl,logo}));
+  applyCoInfo(); toast('تم حفظ معلومات الشركة','s');
+};
+function loadCoInputs(){
+  const raw=localStorage.getItem('_coinfo'); if(!raw) return;
+  try{ const c=JSON.parse(raw);
+    const n=g('CO_N'); if(n) n.value=c.n||'أعمدة البيت';
+    const s=g('CO_SL'); if(s) s.value=c.sl||'جميع أخشابك تحت سقف واحد';
+    const l=g('CO_LOGO'); if(l) l.value=c.logo||'';
+  }catch(e){}
+}
+function applyCoInfo(){
+  const raw=localStorage.getItem('_coinfo');
+  const c=raw?JSON.parse(raw):{};
+  const name=c.n||'أعمدة البيت';
+  const sl=c.sl||'جميع أخشابك تحت سقف واحد';
+  const logo=c.logo||'';
+  document.title=name;
+  // Sidebar
+  const sbn=g('SB_NAME'); if(sbn) sbn.textContent=name;
+  const sbs=g('SB_SUB'); if(sbs) sbs.textContent=sl;
+  const sbm=g('SB_MARK');
+  if(sbm){
+    if(logo){ sbm.innerHTML=`<img src="${logo}" alt="">`; }
+    else{ const ch=g('SB_CHAR'); if(ch) ch.textContent=(name[0]||'أ'); }
+  }
+  // Auth pages
+  const anl=g('AN_L'); if(anl) anl.textContent=name;
+  const asl=g('AS_L'); if(asl) asl.textContent=sl;
+  const ael=g('AE_L');
+  if(ael){
+    if(logo) ael.innerHTML=`<img src="${logo}" alt="">`;
+    else ael.innerHTML=`<span>${name[0]||'أ'}</span>`;
+  }
+  loadCoInputs();
+}
+window.previewLogo=function(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const src=ev.target.result;
+    g('LOGO_IMG').src=src; g('LOGO_PRV').style.display='block';
+    g('CO_LOGO').value=src;
+  };
+  r.readAsDataURL(f);
+};
+function applyFont(){
+  const f=localStorage.getItem('_font'); if(!f) return;
+  document.documentElement.style.setProperty('--fb',`'${f}',sans-serif`);
+}
+
+// ── THEME ──
+window.toggleTheme=function(){
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  const nt=dark?'light':'dark';
+  document.documentElement.setAttribute('data-theme',nt);
+  localStorage.setItem('_theme',nt);
+  updateThemeIcon(nt);
+  const sw=g('DM_SW'); if(sw) sw.checked=(nt==='dark');
+};
+function applyTheme(){
+  const t=localStorage.getItem('_theme')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  updateThemeIcon(t);
+}
+function updateThemeIcon(t){
+  const ico=g('THEME_ICO'); if(!ico) return;
+  ico.innerHTML=t==='dark'
+    ?'<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>'
+    :'<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+}
+
+// ── VIEW TOGGLE ──
+window.toggleView=function(){
+  _grid=!_grid;
+  const ico=g('VIEW_ICO'); if(!ico) return;
+  ico.innerHTML=_grid
+    ?'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+    :'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>';
+  runSearch();
+};
+
+// ── SIDEBAR ──
+window.toggleSB=function(){ g('SB').classList.toggle('open'); g('SBO').classList.toggle('open'); };
+window.closeSB =function(){ g('SB').classList.remove('open'); g('SBO').classList.remove('open'); };
+
+// ── CONFIRM ──
+window.showConf=function(title,msg,cb){ _confCB=cb; g('CONF_T').textContent=title; g('CONF_M').textContent=msg; g('CONF_BG').classList.add('on'); };
+window.closeConf=function(){ g('CONF_BG').classList.remove('on'); _confCB=null; };
+g('CONF_OK').onclick=()=>{ if(_confCB) _confCB(); closeConf(); };
+g('CONF_BG').addEventListener('click',e=>{ if(e.target===g('CONF_BG')) closeConf(); });
+
+// ── TOAST ──
+window.toast=function(msg,t='i'){
+  const icons={s:'✓',e:'✕',i:'ℹ',w:'⚠'};
+  const el=document.createElement('div');
+  el.className=`toast ${t}`;
+  el.innerHTML=`<span style="font-size:.95rem">${icons[t]}</span><span style="flex:1">${msg}</span>`;
+  g('TC').appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateX(-10px)'; el.style.transition='.25s'; setTimeout(()=>el.remove(),250); },3000);
+};
+
+// ── HELPERS ──
+function g(id){ return document.getElementById(id); }
+function xe(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function hlText(t,q){ if(!q) return t; return t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),'<span class="hl">$1</span>'); }
+function fdate(ts){ if(!ts) return '-'; try{ const d=ts.toDate?ts.toDate():new Date(ts); return d.toLocaleDateString('ar-EG',{year:'numeric',month:'short',day:'numeric'}); }catch(e){ return '-'; } }
+function ts(v){ if(!v) return 0; try{ return v.toDate?v.toDate().getTime():new Date(v).getTime(); }catch(e){ return 0; } }
+function showErr(el,msg){ el.textContent=msg; el.style.display='block'; }
+function setBtnLoading(id,loading,label){
+  const el=g(id); if(!el) return;
+  if(loading){ el.innerHTML='<span class="ld"></span>'; el.disabled=true; }
+  else{ el.innerHTML=label||el.dataset.lbl||'...'; el.disabled=false; }
+}
+function fbErr(code){
+  const m={'auth/user-not-found':'الحساب غير موجود','auth/wrong-password':'كلمة المرور خاطئة','auth/email-already-in-use':'البريد مسجل مسبقاً','auth/invalid-email':'بريد إلكتروني غير صالح','auth/weak-password':'كلمة المرور ضعيفة جداً','auth/too-many-requests':'محاولات كثيرة، حاول لاحقاً','auth/invalid-credential':'بيانات الدخول غير صحيحة','auth/network-request-failed':'خطأ في الاتصال بالشبكة','auth/operation-not-allowed':'تسجيل الدخول بالبريد غير مفعّل'};
+  return m[code]||'حدث خطأ. حاول مجدداً.';
+}
+
+// ── KEYBOARD ──
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeConf();
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){ e.preventDefault(); goTo('s_clients','الزبائن'); setTimeout(()=>g('SRCH')?.focus(),120); }
+});
+
+// ── START ──
+boot();
+</script>
+</body>
+</html>
